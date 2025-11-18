@@ -563,4 +563,74 @@ footer {
         font-size: 1.8rem;
     }
 }
+/* ---------------- MENU HAMBÚRGUER (ADICIONAR NO FINAL) ---------------- */
+
+.menu-btn {
+    display: none;
+    width: 35px;
+    height: 28px;
+    cursor: pointer;
+    position: relative;
+    z-index: 9999;
+}
+
+.menu-btn span {
+    background: white;
+    height: 4px;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    transition: 0.3s;
+    border-radius: 5px;
+}
+
+.menu-btn span:nth-child(1) { top: 0; }
+.menu-btn span:nth-child(2) { top: 12px; }
+.menu-btn span:nth-child(3) { top: 24px; }
+
+/* Animação X */
+body.menu-open .menu-btn span:nth-child(1) {
+    transform: rotate(45deg);
+    top: 12px;
+}
+body.menu-open .menu-btn span:nth-child(2) {
+    opacity: 0;
+}
+body.menu-open .menu-btn span:nth-child(3) {
+    transform: rotate(-45deg);
+    top: 12px;
+}
+
+/* Nav fechado no mobile */
+@media (max-width: 768px) {
+    .menu-btn {
+        display: block;
+    }
+
+    header nav {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: #0d47a1;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+        gap: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Nav aberto */
+    body.menu-open header nav {
+        display: flex;
+    }
+
+    header nav a {
+        margin: 0;
+        padding: 10px 0;
+        font-size: 1.1rem;
+    }
+}
+
  
